@@ -1,1 +1,87 @@
-{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "entry.aiphotobooth4u.com"
+        }
+      ],
+      "destination": "https://event-rover-pass.lovable.app/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "mosaic.aiphotobooth4u.com"
+        }
+      ],
+      "destination": "https://eventapp.co.in/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "slingshot.aiphotobooth4u.com"
+        }
+      ],
+      "destination": "https://slingshotads.com/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/lakme/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "aiphotobooth4u.com"
+        }
+      ],
+      "destination": "https://booth.aiphotobooth4u.com/lakme/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/booth/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "aiphotobooth4u.com"
+        }
+      ],
+      "destination": "https://booth.aiphotobooth4u.com/booth/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/client/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "aiphotobooth4u.com"
+        }
+      ],
+      "destination": "https://booth.aiphotobooth4u.com/client/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/reset-password",
+      "has": [
+        {
+          "type": "host",
+          "value": "aiphotobooth4u.com"
+        }
+      ],
+      "destination": "https://booth.aiphotobooth4u.com/reset-password",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
