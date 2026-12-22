@@ -1,6 +1,72 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "entry.aiphotobooth4u.com"
+        }
+      ],
+      "destination": "https://event-rover-pass.lovable.app/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "mosaic.aiphotobooth4u.com"
+        }
+      ],
+      "destination": "https://eventapp.co.in/display",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "slingshot.aiphotobooth4u.com"
+        }
+      ],
+      "destination": "https://slingshotads.com/display",
+      "permanent": false
+    },
+    {
+      "source": "/lakme",
+      "has": [
+        {
+          "type": "host",
+          "value": "aiphotobooth4u.com"
+        }
+      ],
+      "destination": "https://booth.aiphotobooth4u.com/lakme",
+      "permanent": false
+    },
+    {
+      "source": "/booth",
+      "has": [
+        {
+          "type": "host",
+          "value": "aiphotobooth4u.com"
+        }
+      ],
+      "destination": "https://booth.aiphotobooth4u.com/booth",
+      "permanent": false
+    },
+    {
+      "source": "/client",
+      "has": [
+        {
+          "type": "host",
+          "value": "aiphotobooth4u.com"
+        }
+      ],
+      "destination": "https://booth.aiphotobooth4u.com/client",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "has": [
         {
