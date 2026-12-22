@@ -117,7 +117,7 @@ function Logins({ clientId }: { clientId: string }) {
               <><button type="button" className="btn quiet" onClick={() => setOpen({ id: l.user_id, mode: "reset" })}>Change password</button><button type="button" className="btn quiet" onClick={() => setOpen({ id: l.user_id, mode: "remove" })}>Remove</button></>
             ) : open.mode === "reset" ? (
               <form className="inline" onSubmit={(e) => { e.preventDefault(); void done(act.run(() => store!.resetLogin(l.user_id, fresh), "Password changed")); }}>
-                <input type="text" minLength={8} required autoFocus aria-label="New password" placeholder="New password" value={fresh} onChange={(e) => setFresh(e.target.value)} />
+                <input type="password" minLength={8} required autoFocus aria-label="New password" placeholder="New password" value={fresh} onChange={(e) => setFresh(e.target.value)} />
                 <button className="btn">Change password</button><button type="button" className="btn quiet" onClick={() => setOpen(null)}>Cancel</button>
               </form>
             ) : (
@@ -128,7 +128,7 @@ function Logins({ clientId }: { clientId: string }) {
       </ul>
       <form className="inline" onSubmit={async (e) => { e.preventDefault(); if (await act.run(() => store!.createLogin(clientId, email.trim().toLowerCase(), password), "Login created")) { setEmail(""); setPassword(""); reload(); } }}>
         <input type="email" required aria-label="Client email" placeholder="client@company.com" value={email} onChange={(e) => setEmail(e.target.value)} />
-        <input type="text" required minLength={8} autoComplete="off" aria-label="Password" placeholder="Password, 8 or more letters" value={password} onChange={(e) => setPassword(e.target.value)} />
+        <input type="password" required minLength={8} autoComplete="off" aria-label="Password" placeholder="Password, 8 or more letters" value={password} onChange={(e) => setPassword(e.target.value)} />
         <button className="btn" disabled={act.busy}>Create login</button>
         {act.note}
       </form>

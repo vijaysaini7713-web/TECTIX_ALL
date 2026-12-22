@@ -20,6 +20,21 @@ export function supabaseStore(url: string, key: string): Store {
   };
   return {
     me,
+    async access(project,origin) {
+      const {data,error}=await db.functions.invoke("project-access",{body:{project,origin}});
+      if(error || !data?.code) throw Error("Project unavailable");
+      return data.code;
+    },
+    async posts(admin) {
+      let q=db.from("wall_posts").select("id,author,message,approved");
+      if (!admin) q=q.eq("approved",true);
+      return ok(await q.order("approved").order("created_at",{ascending:false}).limit(100)) ?? [];
+    },
+    async submit(author,message) { ok(await db.from("wall_posts").insert({author,message})); },
+    async moderate(id,approved) {
+      const q=approved===null ? db.from("wall_posts").delete() : db.from("wall_posts").update({approved});
+      ok(await q.eq("id",id).select("id").single());
+    },
     async signIn(email, password) {
       const { error } = await db.auth.signInWithPassword({ email, password });
       if (error) throw new Error(error.message === "Invalid login credentials" ? "Wrong email or password" : error.message);

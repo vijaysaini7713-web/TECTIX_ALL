@@ -19,7 +19,12 @@ export type ClientService = {
 export type Login = { user_id: string; email: string };
 export type Me = { email: string; role: "admin" | "client" } | null;
 
+export type Post = {id:string; author:string; message:string; approved:boolean};
 export interface Store {
+  access?(project:string,origin:string):Promise<string>;
+  posts(admin:boolean): Promise<Post[]>;
+  submit(author:string,message:string): Promise<void>;
+  moderate(id:string,approved:boolean|null): Promise<void>;
   me(): Promise<Me>;
   signIn(email: string, password: string): Promise<Me>;
   signOut(): Promise<void>;
@@ -60,12 +65,16 @@ export function cleanLink(v: string) {
 
 /** Links for one client: their own domain if set, and their own event when a code is set. */
 export function clientLinks(s: Service, cs: ClientService) {
+  if (s.key === "social") return {guest:s.phone_url, screen:s.live_url, admin:s.admin_url};
   const base = cs.custom_domain ? `https://${cs.custom_domain}` : s.base_url;
   const fill = (clientPath: string, plain: string) =>
     clientPath && cs.event_code ? clientPath.replace("{code}", encodeURIComponent(cs.event_code)) : plain;
   return {
-    guest: join(base, fill(s.client_guest_path, s.guest_path)),
-    screen: join(base, fill(s.client_screen_path, s.screen_path)),
+    guest: cs.custom_domain || (cs.event_code && s.client_guest_path)
+      ? join(base, fill(s.client_guest_path, s.guest_path))
+      : s.phone_url || (s.screen_path ? join(base, s.guest_path) : s.live_url),
+    screen: !cs.custom_domain && s.screen_path && !(cs.event_code && s.client_screen_path)
+      ? s.live_url : join(base, fill(s.client_screen_path, s.screen_path)),
     admin: cs.custom_domain ? join(base, s.admin_path) : s.admin_url,
   };
 }

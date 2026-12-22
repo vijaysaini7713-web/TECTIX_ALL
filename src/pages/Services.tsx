@@ -21,22 +21,26 @@ function Edit({ initial }: { initial: Service }) {
   const act = useAction();
   const set = (p: Partial<Service>) => setS({ ...s, ...p });
   const save = () => act.run(async () => {
-    const live_url = cleanLink(s.live_url);
-    const phone_url = cleanLink(s.phone_url);
+    const native = s.key === "social";
+    const live_url = native ? "" : cleanLink(s.live_url);
+    const phone_url = native ? "" : cleanLink(s.phone_url);
     // Client dashboards build their links from the same site
     const main = live_url || phone_url;
     const base_url = main ? new URL(main).origin : "";
-    const next = { ...s, live_url, phone_url, base_url, admin_url: cleanLink(s.admin_url) || (base_url && base_url + s.admin_path) };
+    const next = { ...s, live_url, phone_url, base_url, admin_url: native ? "" : (s.admin_url === saved.base_url + s.admin_path ? "" : cleanLink(s.admin_url)) || (base_url && base_url + s.admin_path) };
     await store!.saveService(next);
+    if (native) Object.assign(next, {live_url:s.live_url, phone_url:s.phone_url, admin_url:s.admin_url});
     setS(next);
     setSaved(next);
   }, "Saved");
   return (
     <form className="activity on" noValidate onSubmit={(e) => { e.preventDefault(); void save(); }}>
       <h2>{saved.name}</h2>
+      {s.key === "social" ? <p>Built into Tectix. Review submissions under Social Wall.</p> : <>
       <Field label="Live link"><input inputMode="url" autoCapitalize="none" spellCheck={false} placeholder="photobooth.yourdomain.com" value={s.live_url} onChange={(e) => set({ live_url: e.target.value })} /></Field>
       <Field label="Different link on phones" hint="Optional. Leave empty to open the same link everywhere."><input inputMode="url" autoCapitalize="none" spellCheck={false} value={s.phone_url} onChange={(e) => set({ phone_url: e.target.value })} /></Field>
       <Field label="Admin link" hint="This page opens inside the Tectix admin"><input inputMode="url" autoCapitalize="none" spellCheck={false} value={s.admin_url} onChange={(e) => set({ admin_url: e.target.value })} /></Field>
+      </>}
       <div className="grid two">
         <Field label="Button name"><input value={s.name} onChange={(e) => set({ name: e.target.value })} /></Field>
         <Field label="Position"><input type="number" value={s.sort_order} onChange={(e) => set({ sort_order: Number(e.target.value) })} /></Field>

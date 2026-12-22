@@ -1,13 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import logo from "./logo.png";
 import qrcode from "qrcode-generator";
 
 export const Mark = ({ size = 28 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 975 975" aria-hidden="true">
-    <path fill="var(--blue)" d="M0 0H975V975H388V376H717V212H0Z" />
-    <path fill="var(--red)" d="M0 376H212V975H0Z" />
-  </svg>
+  <img src={logo} className="tectix-mark" alt="Tectix" width={size*2} />
 );
-
 export function Qr({ value, label }: { value: string; label: string }) {
   const { n, path } = useMemo(() => {
     const q = qrcode(0, "M");

@@ -19,10 +19,14 @@ export function demoStore(): Store {
     { client_id: c1.id, service_key: "entry", enabled: true, event_name: "Dealer Meet", event_code: "DM26", custom_domain: "entry.samplemotors.example" },
   ];
   let logins: (Login & { client_id: string })[] = [{ user_id: id(), email: "client@example.com", client_id: c1.id }];
+  let posts: import("./types").Post[]=[];
   let who: Me = null;
   const wait = <T,>(v: T) => new Promise<T>((r) => setTimeout(() => r(structuredClone(v)), 120));
   const mine = () => (who?.role === "client" ? logins.find((l) => l.email === who!.email)?.client_id : undefined);
   return {
+    posts: admin=>wait(posts.filter(p=>p.approved || admin)),
+    async submit(author,message){ posts.unshift({id:id(),author,message,approved:false}); },
+    async moderate(key,approved){ posts=approved===null ? posts.filter(p=>p.id!==key) : posts.map(p=>p.id===key?{...p,approved}:p); },
     me: () => wait(who),
     async signIn(email) {
       const login = logins.find((l) => l.email === email);

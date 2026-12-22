@@ -1,7 +1,7 @@
 import { useSession } from "../session";
 import { store } from "../store";
 import { clientLinks } from "../types";
-import { Ext, Qr, useLoad } from "../ui";
+import { Mark, Ext, Qr, useLoad } from "../ui";
 
 export default function Portal() {
   const { setMe } = useSession();
@@ -13,7 +13,7 @@ export default function Portal() {
   return (
     <div className="portal">
       <header className="bar">
-        <span className="portal-brand">{c?.logo_url && <img src={c.logo_url} alt="" />}<strong>{c?.name}</strong></span>
+        <span className="portal-brand"><Mark size={36} />{c?.logo_url && <img src={c.logo_url} alt="" />}<strong>{c?.name}</strong></span>
         <button type="button" className="btn quiet" onClick={async () => { await store!.signOut(); setMe(null); }}>Sign out</button>
       </header>
       <main>
@@ -27,7 +27,7 @@ export default function Portal() {
               <h2>{s.name}</h2>
               {row.event_name && <p>{row.event_name}</p>}
               <div className="row">
-                <Ext className="btn" href={links.admin}>Change settings</Ext>
+                {s.key !== "social" && <Ext className="btn" href={links.admin}>Change settings</Ext>}
                 <Ext href={links.screen}>Open event screen</Ext>
                 <Ext href={links.guest}>Open guest link</Ext>
                 {!links.admin && <small>Tectix is still setting this up.</small>}

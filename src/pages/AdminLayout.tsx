@@ -10,7 +10,8 @@ export default function AdminLayout() {
   return (
     <div className="admin">
       <nav className="side" aria-label="Admin">
-        <Link to="/" className="side-brand"><Mark /> Tectix</Link>
+        <Link to="/activities" className="side-brand"><Mark size={52} /></Link>
+        <NavLink end to="/admin">Main admin</NavLink>
         {data?.map((s) => <NavLink key={s.key} to={`/admin/open/${s.key}`}>{s.name}</NavLink>)}
         <hr />
         <NavLink to="/admin/links">Links</NavLink>

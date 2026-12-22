@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "desktop": "vite build --mode desktop --outDir dist-desktop && node desktop.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "build:preview": "vite build --mode demo",

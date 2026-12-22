@@ -12,7 +12,7 @@ export default function Login() {
   if (me) return <Navigate to={me.role === "admin" ? "/admin" : "/portal"} replace />;
   return (
     <main className="login">
-      <Link to="/" aria-label="Back to home page"><Mark size={52} /></Link>
+      <Link to="/activities" aria-label="Back to home page"><Mark size={52} /></Link>
       <h1>Sign in</h1>
       {store ? (
         <form onSubmit={(e) => { e.preventDefault(); void act.run(async () => setMe(await store!.signIn(email.trim(), password)), ""); }}>
