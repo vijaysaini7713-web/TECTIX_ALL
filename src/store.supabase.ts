@@ -20,10 +20,10 @@ export function supabaseStore(url: string, key: string): Store {
   };
   return {
     me,
-    async access(project,origin) {
-      const {data,error}=await db.functions.invoke("project-access",{body:{project,origin}});
-      if(error || !data?.code) throw Error("Project unavailable");
-      return data.code;
+    async access(project) {
+      const {data,error}=await db.rpc("issue_project_ticket",{project_key:project});
+      if(error || typeof data!=="string") throw Error("Project unavailable");
+      return data;
     },
     async posts(admin) {
       let q=db.from("wall_posts").select("id,author,message,approved");

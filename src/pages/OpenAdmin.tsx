@@ -20,7 +20,7 @@ export default function OpenAdmin() {
         <Ext className="btn" href={data.live_url}>Open live link</Ext>
         <Ext href={data.phone_url}>Open phone link</Ext>
         {(data.live_url || data.phone_url) && <button type="button" className="btn quiet" onClick={() => void act.run(() => navigator.clipboard.writeText(data.phone_url || data.live_url), "Copied")}>Copy guest link</button>}
-        <Ext href={data.admin_url}>Admin in new tab</Ext>
+        <Link className="btn quiet" target="_blank" rel="noopener" to={`/admin/open/${data.key}`}>Admin in new tab</Link>
         {act.note}
       </div>
       {!data.admin_url ? <p>This one is not live yet. Add its links under <Link to="/admin/links">Links</Link>.</p>

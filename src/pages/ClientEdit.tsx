@@ -85,7 +85,7 @@ function Activity({ service: s, initial }: { service: Service; initial: ClientSe
           </div>
           <div className="row">
             <button className="btn" disabled={act.busy}>Save activity</button>
-            <Ext href={links.admin}>Open activity admin</Ext>
+            <Link className="btn quiet" to={`/admin/open/${s.key}`}>Open activity admin</Link>
             <Ext href={links.guest}>Guest link</Ext>
             <Ext href={links.screen}>Event screen</Ext>
             {!links.admin && <small>Add this activity’s live link under Links to get links.</small>}

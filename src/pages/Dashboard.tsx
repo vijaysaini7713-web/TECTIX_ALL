@@ -15,7 +15,7 @@ export default function Dashboard() {
     </div>
     {error ? <p role="alert">{error} <button onClick={reload}>Retry</button></p>
       : !data ? <p>Loading projects…</p>
-      : <p>{data.filter(s => s.admin_url).length} of {data.length} admin links configured. {store?.access ? "Open a project to connect with your Tectix account." : "Local preview uses the existing project logins."}</p>}
+      : <p>{data.filter(s => s.admin_url).length} of {data.length} admin links configured. {store?.access ? "Use your Tectix session to open project settings." : "Local preview uses the existing project logins."}</p>}
     <div className="projects">
       {data?.map(s => <article key={s.key} className="activity on">
         <small>{s.show_on_home ? "On home page" : "Hidden from home"}</small>
